@@ -104,8 +104,8 @@ Outrider writes nothing to Jira or Confluence.
 
 ## Demo
 
-The Codegeist demo site runs the **development** environment of Outrider (the panel shows a **DEV** badge). The
-install link above installs the **production** environment, which is updated before submission.
+The Codegeist demo site runs the **production** environment of Outrider, the same one the install link above
+installs.
 
 **Site:** `one-atlas-edlg.atlassian.net` (expires 2027-02-18). Outrider is set up there to build context for `ITS`
 tickets, search `ITS` and `ITO` for incidents and resolutions, and the Confluence space `ITO` for runbooks. In
@@ -114,7 +114,8 @@ Atlassian Teams, **Platform Support** is linked to the `ITO` project.
 ### See the panel
 
 1. Open the [IT Support queue](https://one-atlas-edlg.atlassian.net/jira/servicedesk/projects/ITS/queues/custom/1)
-   and the demo ticket **ITS-6273** ("Cannot log in - getting error on login page").
+   and the demo ticket **ITS-6288** ("Cannot log in - getting error on login page"), raised in the demo video through
+   the portal's **Report a system issue** form.
 2. The **Outrider** panel shows:
    - a live summary, each claim with its matching source text, and any rejected claims behind "see why";
    - the active login incident ITO-9647 and the past SSL fix ITO-9642;
@@ -143,11 +144,10 @@ The MCP tools need a site with Rovo; the demo site has Rovo Enterprise. On a sit
 settings page work the same, and only this part is unavailable.
 
 1. On any Jira page click **Ask Rovo** → agent selector → **Create agent** → **Start from blank**.
-2. **+ Add tools** → **Outrider** under Connected apps → add the four tools (marked "(development)" on the demo
-   site). An agent only uses the tools added to it.
+2. **+ Add tools** → **Outrider** under Connected apps → add the four tools. An agent only uses the tools added to it.
 3. Click **Test** and try:
-   - `Use the get-ticket-context tool with ticketKey ITS-6273`
-   - `Find incidents related to ITS-6273`: ITO-9647 (active) and ITO-9642 (resolved)
+   - `Use the get-ticket-context tool with ticketKey ITS-6288`
+   - `Find incidents related to ITS-6288`: ITO-9647 (active) and ITO-9642 (resolved)
    - `Find similar resolutions for users seeing 503 errors on the login page`: ITO-9642, with how it was fixed
    - `Find incidents about VPN`: ITO-9649 (active) and ITO-9646 (resolved)
    - `Are there any emerging incidents in ITS?`
@@ -289,8 +289,10 @@ Outrider calls two external services. The install screen lists both domains.
 
 Forge KVS only: one context bundle per ticket (source links, excerpts up to 600 characters, unverified claims),
 build status and locks, emerging-incident records (service and component IDs and names, request keys, window; deleted 7 days
-after the window ends) and the site settings. Never full page bodies, never teams, and no Atlassian account IDs:
-the build status records only what started a build (a Jira event or a Rovo request), so there is nothing to report
+after the window ends), the site settings, and a reconciliation checkpoint (where the last hourly run stopped). A ticket
+deleted in Jira has its bundle and status removed by reconciliation. Never full page bodies, never teams, and no
+Atlassian account IDs: the build status records only what kind of event started a build (a Jira event, reconciliation
+or a Rovo request), so there is nothing to report
 under Atlassian's [user privacy guide](https://developer.atlassian.com/platform/forge/user-privacy-guidelines/).
 Stored excerpts are kept as written, so they can contain a name someone typed into a ticket or page.
 
@@ -434,8 +436,8 @@ Any of these opens it:
   ```
 
   The last two parts are Outrider's app ID and its environment ID; the one above is the **production**
-  environment, which the install link installs. On the demo site, which runs the development environment, the
-  page is at [`/jira/settings/apps/configure/91f15c4b-555e-4db0-99e1-7567c801fc07/e0550813-1dd2-42b6-a586-7b66793ab580`](https://one-atlas-edlg.atlassian.net/jira/settings/apps/configure/91f15c4b-555e-4db0-99e1-7567c801fc07/e0550813-1dd2-42b6-a586-7b66793ab580).
+  environment, which the install link installs and the demo site runs:
+  [`one-atlas-edlg.atlassian.net/jira/settings/apps/configure/91f15c4b-555e-4db0-99e1-7567c801fc07/9642b7bf-2691-4a10-a588-4149d578afc9`](https://one-atlas-edlg.atlassian.net/jira/settings/apps/configure/91f15c4b-555e-4db0-99e1-7567c801fc07/9642b7bf-2691-4a10-a588-4149d578afc9).
 
 The page is titled **Outrider**. On a site that has not been set up it shows a blue notice: "Outrider isn't set up
 yet."

@@ -1,6 +1,6 @@
 # Outrider: terms of use and data handling
 
-Last updated: 2026-11-24
+Last updated: 2026-11-29
 
 These terms apply when you install or use Outrider, a Forge app for Jira Service Management and Confluence. They
 also describe exactly what data Outrider reads, stores and sends, because this page is linked from the app's
@@ -46,11 +46,12 @@ environment. Outrider has no database or server of its own.
 
 | What | Contents | How long |
 |---|---|---|
-| Context bundle, one per ticket | Links to related incidents, resolved tickets and pages; their titles; short excerpts (up to 600 characters each); the generated summary claims; a SHA-256 fingerprint of the ticket fields used for retrieval | Until the ticket's next build replaces it. If its project is removed from the settings, it is kept but no longer shown. |
-| Build status, one per ticket | Build ID, times, state and what started it ("Jira event" or "Rovo request") | Until the next build replaces it |
+| Context bundle, one per ticket | Links to related incidents, resolved tickets and pages; their titles; short excerpts (up to 600 characters each); the generated summary claims; a SHA-256 fingerprint of the ticket fields used for retrieval | Until the ticket's next build replaces it, or until the hourly reconciliation finds the ticket deleted in Jira. If its project is removed from the settings, it is kept but no longer shown. |
+| Build status, one per ticket | Build ID, times, state, what kind of event started it (a Jira event, the hourly reconciliation, or another source such as a Rovo request; never who), and how many times reconciliation has retried it | Until the next build replaces it, or until the hourly reconciliation finds the ticket deleted in Jira |
 | Locks | Short leases that stop two builds or passes running at once | Expire after 11 minutes |
 | Emerging-incident records | Service and component IDs and names, the keys of the requests in the signal, its time window and state | Deleted 7 days after the window ends |
 | Site settings | The projects, spaces, field IDs, clustering window and threshold you chose | Until changed |
+| Reconciliation checkpoint | Where the last hourly reconciliation run stopped in its list of build statuses and bundles; no ticket content | Until the next run replaces it |
 
 **Not stored:** Atlassian account IDs, names or emails from user profiles; full ticket descriptions or full page
 bodies; teams; anything sent to or received from the services in section 6 beyond the summary claims.
